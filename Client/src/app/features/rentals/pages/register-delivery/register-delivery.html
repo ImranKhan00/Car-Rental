@@ -1,0 +1,68 @@
+<div class="page">
+  <header class="page__header">
+    <h1>Register car delivery</h1>
+    <p>Record a car being handed out to a customer.</p>
+  </header>
+
+  @if (created(); as rental) {
+    <div class="alert alert--success" role="status">Delivery registered for booking {{ rental.bookingNumber }}.</div>
+    <app-rental-summary [rental]="rental" />
+    <div class="actions">
+      <a class="btn btn--primary" routerLink="/returns/new" [queryParams]="{ bookingNumber: rental.bookingNumber }">
+        Register return for this booking
+      </a>
+      <button type="button" class="btn" (click)="startNew()">Register another delivery</button>
+    </div>
+  } @else {
+    <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <app-error-alert [error]="error()" />
+
+      <div class="form__grid">
+        <label class="field">
+          <span>Booking number</span>
+          <input formControlName="bookingNumber" autocomplete="off" />
+          @if (errorFor('bookingNumber', 'Booking number'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+
+        <label class="field">
+          <span>Registration number</span>
+          <input formControlName="registrationNumber" autocomplete="off" />
+          @if (errorFor('registrationNumber', 'Registration number'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+
+        <label class="field">
+          <span>Customer personal ID number</span>
+          <input formControlName="customerId" autocomplete="off" />
+          @if (errorFor('customerId', 'Customer ID'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+
+        <label class="field">
+          <span>Car category</span>
+          <select formControlName="category">
+            @for (c of categories; track c.value) {
+              <option [value]="c.value">{{ c.label }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Date and time of delivery</span>
+          <input type="datetime-local" formControlName="deliveredAt" />
+          @if (errorFor('deliveredAt', 'Delivery time'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+
+        <label class="field">
+          <span>Odometer reading (km)</span>
+          <input type="number" min="0" step="1" formControlName="odometerKm" />
+          @if (errorFor('odometerKm', 'Odometer reading'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Register delivery' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

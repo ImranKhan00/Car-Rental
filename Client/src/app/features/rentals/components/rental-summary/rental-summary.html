@@ -1,0 +1,29 @@
+@let r = rental();
+<section class="card summary">
+  <header class="summary__header">
+    <h2>Booking {{ r.bookingNumber }}</h2>
+    <span class="badge" [class.badge--done]="r.isReturned">{{ r.isReturned ? 'Returned' : 'Out on rental' }}</span>
+  </header>
+
+  <dl class="summary__grid">
+    <div><dt>Registration number</dt><dd>{{ r.registrationNumber }}</dd></div>
+    <div><dt>Customer ID</dt><dd>{{ r.customerId }}</dd></div>
+    <div><dt>Car category</dt><dd>{{ categoryLabel() }}</dd></div>
+    <div><dt>Delivered</dt><dd>{{ r.deliveredAt | date: 'medium' }}</dd></div>
+    <div><dt>Odometer at delivery</dt><dd>{{ r.deliveryOdometerKm | number }} km</dd></div>
+
+    @if (r.isReturned) {
+      <div><dt>Returned</dt><dd>{{ r.returnedAt | date: 'medium' }}</dd></div>
+      <div><dt>Odometer at return</dt><dd>{{ r.returnOdometerKm | number }} km</dd></div>
+      <div><dt>Days charged</dt><dd>{{ r.numberOfDays }}</dd></div>
+      <div><dt>Distance driven</dt><dd>{{ r.numberOfKm | number }} km</dd></div>
+    }
+  </dl>
+
+  @if (r.price !== null) {
+    <div class="summary__price" data-testid="price">
+      <span>Rental price</span>
+      <strong>{{ r.price | number: '1.2-2' }}</strong>
+    </div>
+  }
+</section>

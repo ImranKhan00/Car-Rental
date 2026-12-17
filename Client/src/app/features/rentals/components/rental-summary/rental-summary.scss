@@ -1,0 +1,31 @@
+.summary__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 { margin: 0; font-size: 1.125rem; }
+}
+
+.summary__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+
+  dt { color: var(--color-muted); font-size: 0.8125rem; }
+  dd { margin: 0.125rem 0 0; font-weight: 500; font-variant-numeric: tabular-nums; }
+}
+
+.summary__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--color-primary-soft);
+
+  strong { font-size: 1.75rem; font-variant-numeric: tabular-nums; }
+}

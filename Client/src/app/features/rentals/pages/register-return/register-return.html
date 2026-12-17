@@ -1,0 +1,57 @@
+<div class="page">
+  <header class="page__header">
+    <h1>Register returned car</h1>
+    <p>Record the return. The price is calculated from the car category, days and distance driven.</p>
+  </header>
+
+  @if (completed(); as rental) {
+    <div class="alert alert--success" role="status">Return registered. The rental price has been calculated.</div>
+    <app-rental-summary [rental]="rental" />
+    <div class="actions">
+      <button type="button" class="btn btn--primary" (click)="startNew()">Register another return</button>
+      <a class="btn" routerLink="/deliveries/new">Register a delivery</a>
+    </div>
+  } @else {
+    <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <app-error-alert [error]="error()" />
+
+      <div class="form__grid">
+        <div class="field">
+          <label for="bookingNumber">Booking number</label>
+          <div class="field__inline">
+            <input id="bookingNumber" formControlName="bookingNumber" autocomplete="off" />
+            <button type="button" class="btn" (click)="lookUp()" [disabled]="loading()">
+              {{ loading() ? 'Loading…' : 'Look up' }}
+            </button>
+          </div>
+          @if (errorFor('bookingNumber', 'Booking number'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </div>
+
+        <label class="field">
+          <span>Date and time of return</span>
+          <input type="datetime-local" formControlName="returnedAt" />
+          @if (errorFor('returnedAt', 'Return time'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+
+        <label class="field">
+          <span>Odometer reading (km)</span>
+          <input type="number" min="0" step="1" formControlName="odometerKm" />
+          @if (errorFor('odometerKm', 'Odometer reading'); as msg) { <small class="field__error">{{ msg }}</small> }
+        </label>
+      </div>
+
+      @if (current(); as rental) {
+        @if (rental.isReturned) {
+          <div class="alert alert--warning">This booking has already been returned.</div>
+        }
+        <app-rental-summary [rental]="rental" />
+      }
+
+      <div class="actions">
+        <button type="submit" class="btn btn--primary" [disabled]="saving() || current()?.isReturned">
+          {{ saving() ? 'Saving…' : 'Register return and calculate price' }}
+        </button>
+      </div>
+    </form>
+  }
+</div>

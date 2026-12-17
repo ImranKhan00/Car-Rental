@@ -1,0 +1,32 @@
+<div class="page">
+  <header class="page__header">
+    <h1>Find rental</h1>
+    <p>Look up a rental by its booking number.</p>
+  </header>
+
+  <form class="card form search" [formGroup]="searchForm" (ngSubmit)="find()">
+    <div class="field">
+      <label for="search">Booking number</label>
+      <div class="field__inline">
+        <input id="search" formControlName="bookingNumber" [placeholder]="bookingNumber() ?? 'e.g. BK-1001'" autocomplete="off" />
+        <button type="submit" class="btn btn--primary">Search</button>
+      </div>
+    </div>
+  </form>
+
+  @if (rental.isLoading()) {
+    <p class="muted">Loading…</p>
+  } @else if (apiError(); as err) {
+    <app-error-alert [error]="err" />
+  } @else if (rental.hasValue()) {
+    @let r = rental.value();
+    <app-rental-summary [rental]="r" />
+    @if (!r.isReturned) {
+      <div class="actions">
+        <a class="btn btn--primary" routerLink="/returns/new" [queryParams]="{ bookingNumber: r.bookingNumber }">
+          Register return
+        </a>
+      </div>
+    }
+  }
+</div>
